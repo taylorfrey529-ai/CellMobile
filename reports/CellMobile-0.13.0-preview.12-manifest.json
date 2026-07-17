@@ -1,0 +1,46 @@
+{
+  "name": "CellMobile",
+  "version": "0.13.0-preview.12",
+  "createdDate": "2026-07-17",
+  "classification": "Developer Preview / PPU ELFv1 Function Descriptor Checkpoint",
+  "deploymentPerformed": false,
+  "sourceFileCount": 344,
+  "sourceTreeDigest": "64d6809f8c1492461b3b0d4b8102e94e2033ac22ce8bd9aea4dcb9413760ba09",
+  "validation": {
+    "configuration": "Release",
+    "nativeTestsPassed": 22,
+    "nativeTestsFailed": 0,
+    "compilerWarnings": 0,
+    "cleanPackagedSourceRebuild": true,
+    "c11ApiHeaderProbe": true,
+    "ppuElfV1Descriptors": true,
+    "runtimeMetadataVersion": 4,
+    "ppuResult": 42,
+    "malformedDescriptorRejected": true,
+    "gnuReadelfValidated": true,
+    "zipIntegrity": true,
+    "tarIntegrity": true
+  },
+  "artifacts": {
+    "CellMobile-0.13.0-preview.12.zip": {
+      "sha256": "b52a1fc3b9da55ae19036717075f55f205a57e61486afb3c326b362ff041e830",
+      "sizeBytes": 320325
+    },
+    "CellMobile-0.13.0-preview.12.tar.gz": {
+      "sha256": "0dc6c74ed4e45be179a12184e7cc1f102a3f15ef272523181ac8c2ab2f357a63",
+      "sizeBytes": 160700
+    },
+    "CellMobile-0.13.0-preview.12-validation.json": {
+      "sha256": "80cd6de00db4fa37293dad7ad8abb55c444cc6dd85aeb3d05b179c82d79d7f35",
+      "sizeBytes": 1592
+    },
+    "CellMobile-0.13.0-preview.12-clean-rebuild.txt": {
+      "sha256": "b4e9309611639cc91738d6931da1a3fb2ac9235778da1c6c00023f450e17dc25",
+      "sizeBytes": 221
+    },
+    "CellMobile-0.13.0-preview.12-architecture-self-test.json": {
+      "sha256": "c6fe8606d076c100f3fe59bcb9cc3512b2d55717c8cb47235f33b9f06a53ce21",
+      "sizeBytes": 224
+    }
+  }
+}
