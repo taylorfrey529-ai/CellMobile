@@ -7,19 +7,19 @@ game-compatible emulator.
 
 ## Current milestone
 
-**Version:** `0.12.0-preview.11`
+**Version:** `0.13.0-preview.12`
 
-Preview 11 adds guest-visible runtime allocation services:
+Preview 12 adds an opt-in PPU ELFv1 execution model:
 
-- PPU private syscall services for allocate, free, and reallocate
-- SPU private stop-and-signal services for the same operations
-- explicit guest status values for invalid arguments, invalid pointers,
-  unavailable heaps, and exhaustion
-- lifecycle-safe runtime services in constructors and destructors
-- guest-linked `malloc`, `free`, and `realloc` CellASM stubs
-- PPU `bl` and SPU `brsl` cross-object relocations
-- service counters and last-status reporting
-- twenty-one native regression suites
+- 24-byte function descriptors containing entry, TOC, and environment words
+- absolute function-pointer relocations to descriptors
+- direct branch relocations to executable code
+- runtime metadata v4 with ABI flags, TOC base, and entry descriptor
+- TOC initialization at process entry and lifecycle callback entry
+- indirect calls through `mtctr` and `bctrl`
+- strict malformed-descriptor rejection
+- metadata v1, v2, and v3 compatibility
+- twenty-two native regression suites
 
 ## Execution and toolchain pipeline
 
@@ -45,7 +45,8 @@ Supported executable formats:
 - SPU: big-endian ELF32 `ET_EXEC`
 
 The linker supports sectioned runtime images, static archives, lifecycle arrays,
-absolute data relocations, PPU relative branches, and SPU relative branches.
+absolute data relocations, PPU and SPU relative branches, guest allocation
+stubs, and opt-in PPU ELFv1 descriptors.
 
 ## Runtime contract
 
@@ -56,9 +57,11 @@ Linked executables may carry runtime metadata describing:
 - stack region and initial stack pointer
 - `.init_array`
 - `.fini_array`
+- PPU ABI flags, TOC base, and entry descriptor
 
 PPU launch registers use `r1`, `r3`, `r4`, and `r5` for stack, `argc`, `argv`,
-and `envp`. SPU launch uses the preferred words of the same registers.
+and `envp`. ELFv1 images additionally initialize `r2` from the entry function
+descriptor. SPU launch uses the preferred words of `r1`, `r3`, `r4`, and `r5`.
 
 Guest runtime allocation calls return the pointer in `r3` and an explicit status
 in `r4`. The supplied CellASM stubs use 16-byte alignment by default.
@@ -70,6 +73,7 @@ in `r4`. The supplied CellASM stubs use 16-byte alignment by default.
 - SHA-1 and HMAC-SHA1
 - TAR and SCE metadata classification
 - PPU ELF64 loader and scalar interpreter subset
+- PPU ELFv1 function descriptors and TOC initialization
 - SPU ELF32 loader and interpreter subset
 - SPU mailboxes, channels, signals, queued DMA, and scheduler
 - Initial LV2 process, time, allocation, and event services
@@ -79,7 +83,7 @@ in `r4`. The supplied CellASM stubs use 16-byte alignment by default.
 - Guest-linked runtime allocation stubs
 - Host compile, object, archive, link, run, inspection, and self-test tools
 - Android and iOS bridge source
-- Twenty-one native regression suites
+- Twenty-two native regression suites
 
 ## Build and test
 
@@ -95,7 +99,7 @@ Not implemented:
 
 - General C or C++ frontend
 - libc or the C++ standard library
-- PPU TOC and ELFv1 function descriptors
+- TOC-relative small-data relocations beyond descriptor initialization
 - TLS and exception unwinding
 - SPU overlays
 - PRX import/export linking
