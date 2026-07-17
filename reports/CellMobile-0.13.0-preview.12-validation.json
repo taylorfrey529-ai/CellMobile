@@ -1,0 +1,59 @@
+{
+  "release": "CellMobile 0.13.0 Preview 12",
+  "version": "0.13.0-preview.12",
+  "build": {
+    "configuration": "Release",
+    "nativeSuites": 22,
+    "passed": 22,
+    "failed": 0,
+    "compilerWarnings": 0,
+    "cleanPackagedRebuild": true,
+    "c11ApiHeaderProbe": true
+  },
+  "ppuElfV1": {
+    "enabled": true,
+    "runtimeMetadataVersion": 4,
+    "functionDescriptorBytes": 24,
+    "descriptorWords": ["entry", "toc", "environment"],
+    "entryDescriptorValidated": true,
+    "tocInitializationValidated": true,
+    "descriptorAwareInitArray": true,
+    "descriptorAwareFiniArray": true,
+    "indirectBctrlValidated": true,
+    "malformedDescriptorRejected": true,
+    "sampleResult": 42,
+    "sampleTocBase": "0x000000000000a000",
+    "sampleEntryDescriptor": "0x0000000000002050"
+  },
+  "compatibility": {
+    "runtimeMetadataV1": true,
+    "runtimeMetadataV2": true,
+    "runtimeMetadataV3": true,
+    "runtimeMetadataV4": true,
+    "directAddressPpuImagesRetained": true
+  },
+  "toolchain": {
+    "gnuReadelfValidated": true,
+    "ppuAbsoluteTextRelocationsResolveToDescriptors": true,
+    "ppuDirectBranchesResolveToCode": true,
+    "linkerOption": "--ppu-elfv1"
+  },
+  "architectureSelfTest": {
+    "status": "pass",
+    "ppuInstructions": 9,
+    "spuMailboxResult": 42,
+    "lv2Allocation": 1048576
+  },
+  "cleanRoom": {
+    "sonyFirmwareIncluded": false,
+    "proprietaryKeysIncluded": false,
+    "gameContentIncluded": false
+  },
+  "deployment": {
+    "debian": false,
+    "androidBuild": false,
+    "iosBuild": false,
+    "physicalDevice": false,
+    "signing": false
+  }
+}
