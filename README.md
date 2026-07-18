@@ -7,19 +7,19 @@ game-compatible emulator.
 
 ## Current milestone
 
-**Version:** `0.13.0-preview.12`
+**Version:** `0.14.0-preview.13`
 
-Preview 12 adds an opt-in PPU ELFv1 execution model:
+Preview 13 establishes the Android developer APK checkpoint:
 
-- 24-byte function descriptors containing entry, TOC, and environment words
-- absolute function-pointer relocations to descriptors
-- direct branch relocations to executable code
-- runtime metadata v4 with ABI flags, TOC base, and entry descriptor
-- TOC initialization at process entry and lifecycle callback entry
-- indirect calls through `mtctr` and `bctrl`
-- strict malformed-descriptor rejection
-- metadata v1, v2, and v3 compatibility
-- twenty-two native regression suites
+- API 35 Gradle application module
+- Android NDK r27d C++20 integration
+- `arm64-v8a` JNI packaging
+- guarded native library loading
+- architecture self-test action
+- built-in PPU and SPU samples returning 42
+- Storage Access Framework firmware and ELF selection
+- private-cache handling without broad storage permissions
+- twenty-three native regression suites
 
 ## Execution and toolchain pipeline
 
@@ -83,7 +83,19 @@ in `r4`. The supplied CellASM stubs use 16-byte alignment by default.
 - Guest-linked runtime allocation stubs
 - Host compile, object, archive, link, run, inspection, and self-test tools
 - Android and iOS bridge source
-- Twenty-two native regression suites
+- Twenty-three native regression suites
+
+## Android APK checkpoint
+
+The Preview 13 debug artifact is built for `arm64-v8a` with Android Gradle
+Plugin 8.7.3, Gradle 8.9, API 35 build tools, and Android NDK r27d. The APK is
+debug-signed, v2-signature verified, and four-byte zip-alignment verified. It
+contains no firmware, game data, decryption material, or proprietary SDK assets.
+
+Host-side validation proves the architecture self-test and built-in PPU/SPU
+fixtures. Installation, native loading, and cold-launch behavior must still be
+confirmed on an attached Android 17 device; those device-only gates are not
+claimed from the build container.
 
 ## Build and test
 
