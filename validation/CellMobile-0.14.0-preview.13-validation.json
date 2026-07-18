@@ -1,0 +1,58 @@
+{
+  "project": "CellMobile",
+  "version": "0.14.0-preview.13",
+  "classification": "Android Developer APK Checkpoint",
+  "createdDate": "2026-07-18",
+  "artifact": {
+    "name": "CellMobile-0.14.0-preview.13-debug-arm64-v8a.apk",
+    "sizeBytes": 9112923,
+    "sha256": "c590c99cb477d4275c0ae6fd4abf30e87605114ec258b0dae5acdc622f0726f7",
+    "packageName": "com.cellmobile.app.debug",
+    "versionCode": 13,
+    "versionName": "0.14.0-preview.13-debug",
+    "minSdk": 29,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "abi": ["arm64-v8a"],
+    "debuggable": true,
+    "signature": {
+      "verified": true,
+      "schemeV2": true,
+      "signer": "C=US, O=Android, CN=Android Debug",
+      "certificateSha256": "06f911decb6a481061bfc90d3888bdf217a04b0f235147deb34883896b43327c"
+    },
+    "zipAligned4Bytes": true
+  },
+  "toolchain": {
+    "gradle": "8.9",
+    "androidGradlePlugin": "8.7.3",
+    "kotlin": "2.0.21",
+    "javaTarget": 17,
+    "cmake": "3.31.6",
+    "androidBuildTools": "35.0.0",
+    "androidNdk": "27.3.13750724 (r27d)"
+  },
+  "hostValidation": {
+    "nativeTestsPassed": 23,
+    "nativeTestsFailed": 0,
+    "architectureCheckpoint": "pass",
+    "ppuResult": 42,
+    "spuResult": 42,
+    "jniExportsFound": 9,
+    "nativeElfMachine": "AArch64",
+    "nativeElfAndroidApi": 29,
+    "firmwareBundled": false,
+    "proprietaryAssetsBundled": false,
+    "broadStoragePermissionDeclared": false
+  },
+  "deviceValidation": {
+    "deviceAttached": false,
+    "android17Install": "not_run",
+    "nativeLibraryRuntimeLoad": "not_run",
+    "architectureSelfTestOnDevice": "not_run",
+    "ppuSampleOnDevice": "not_run",
+    "spuSampleOnDevice": "not_run",
+    "crashFreeColdLaunch": "not_run",
+    "reason": "No authorized Android device was attached to the build environment."
+  }
+}
