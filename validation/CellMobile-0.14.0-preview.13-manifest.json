@@ -1,0 +1,43 @@
+{
+  "project": "CellMobile",
+  "version": "0.14.0-preview.13",
+  "classification": "Android Developer APK Checkpoint",
+  "createdDate": "2026-07-18",
+  "deploymentPerformed": false,
+  "deviceValidationPerformed": false,
+  "source": {
+    "fileCount": 320,
+    "treeDigestSha256": "510e60129251427c1e7575714f1b6c1e1343790d9c6ecf9954007e28cfd49b01",
+    "totalBytes": 904734
+  },
+  "artifacts": {
+    "CellMobile-0.14.0-preview.13-debug-arm64-v8a.apk": {
+      "sizeBytes": 9112923,
+      "sha256": "c590c99cb477d4275c0ae6fd4abf30e87605114ec258b0dae5acdc622f0726f7"
+    },
+    "CellMobile-0.14.0-preview.13.zip": {
+      "sizeBytes": 342170,
+      "sha256": "6ae75535701667ff26f8c01b7781a4e14252485958dc73d72364c11dc49a1e51"
+    },
+    "CellMobile-0.14.0-preview.13.tar.gz": {
+      "sizeBytes": 209132,
+      "sha256": "bab5e928ef39c2b42b654093b94fd407722ee87f389182f436eddf4ae092d914"
+    },
+    "CellMobile-0.14.0-preview.13.patch": {
+      "sizeBytes": 65895,
+      "sha256": "5dddc83959401bda6ee6f9034133857b94f909f589afcff32976d9bc033047e6"
+    }
+  },
+  "validationSummary": {
+    "arm64V8aApkBuilds": "pass",
+    "apkInstallsOnAndroid17": "pending_device",
+    "nativeLibraryLoads": "pending_device",
+    "architectureSelfTestPasses": "pass_host_pending_device",
+    "ppuSampleReturns42": "pass_host_pending_device",
+    "spuSampleReturns42": "pass_host_pending_device",
+    "noFirmwareBundled": "pass",
+    "noProprietaryAssetsBundled": "pass",
+    "crashFreeColdLaunch": "pending_device",
+    "releaseArtifactChecksumGenerated": "pass"
+  }
+}
